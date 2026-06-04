@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Penang Events Report | June 4 - July 8, 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .week-section {
+            margin-bottom: 40px;
+            page-break-inside: avoid;
+        }
+
+        .week-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 1.3em;
+            font-weight: 600;
+        }
+
+        .event-card {
+            background: white;
+            border-left: 5px solid #667eea;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .event-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .event-card.ngo {
+            border-left-color: #28a745;
+            background: #f0f8f5;
+        }
+
+        .event-title {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .ngo-badge {
+            display: inline-block;
+            background: #28a745;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.75em;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+
+        .event-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .detail-item {
+            border-right: 1px solid #ddd;
+            padding-right: 15px;
+        }
+
+        .detail-item:last-child {
+            border-right: none;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: #667eea;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .detail-value {
+            color: #555;
+            font-size: 1em;
+        }
+
+        .event-description {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .category-badge {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-right: 8px;
+        }
+
+        .registration-links {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #ddd;
+        }
+
+        .reg-link {
+            display: inline-block;
+            margin-right: 10px;
+            margin-bottom: 8px;
+        }
+
+        .btn {
+            background: #667eea;
+            color: white;
+            padding: 10px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.2s;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background: #764ba2;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .no-events {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            color: #999;
+        }
+
+        .footer {
+            background: #f8f9fa;
+            padding: 20px 30px;
+            border-top: 1px solid #ddd;
+            text-align: center;
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .fee-free {
+            color: #28a745;
+            font-weight: 600;
+        }
+
+        .fee-paid {
+            color: #dc3545;
+            font-weight: 600;
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+            .week-section {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Penang Events Calendar</h1>
+            <p>June 4 - July 8, 2026</p>
+        </div>
+
+
+        <div class="content">
+            <!-- WEEK 1: June 4-10 -->
+            <div class="week-section">
+                <div class="week-header">Week 1: June 4-10, 2026</div>
+
+                <!-- Event 1: TLM Food Expo -->
+                <div class="event-card">
+                    <div class="event-title">
+                        TLM Food Expo Malaysia
+                        <span class="category-badge">Food & Market</span>
+                    </div>
+
+                    <div class="event-details">
+                        <div class="detail-item">
+                            <div class="detail-label">📅 Date</div>
+                            <div class="detail-value">June 5-7, 2026 (Wednesday-Friday)</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">⏰ Time</div>
+                            <div class="detail-value">11:00 AM - 9:00 PM</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">📍 Venue</div>
+                            <div class="detail-value">Setia SPICE Arena, Penang</div>
+                        </div>
+                    </div>
+
+                    <div class="event-details">
+                        <div class="detail-item">
+                            <div class="detail-label">🏢 Organizer</div>
+                            <div class="detail-value">TLM Event</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">💰 Fee Status</div>
+                            <div class="detail-value"><span class="fee-free">FREE ADMISSION</span></div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">📋 Category</div>
+                            <div class="detail-value">Food & Beverage Expo</div>
+                        </div>
+                    </div>
+
+                    <div class="event-description">
+                        Premier food expo showcasing over 100 exhibitors from Malaysia and beyond. The event celebrates flavors and experiences, fostering connections within the F&B industry. Visitors can explore food innovations, establish partnerships, and discover the latest culinary trends.
+                    </div>
+
+                    <div class="registration-links">
+                        <strong>Registration & Details:</strong>
+                        <div class="reg-link">
+                            <a href="http://tlmevent.com/landing/" class="btn" target="_blank">📝 TLM Event Registration Portal</a>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Event 2: myStarjob Fair -->
+                <div class="event-card">
+                    <div class="event-title">
+                        myStarjob Fair 2026
+                        <span class="category-badge">Business & Networking</span>
+                    </div>
+
+                    <div class="event-details">
+                        <div class="detail-item">
+                            <div class="detail-label">📅 Date</div>
+                            <div class="detail-value">June 6-7, 2026 (Friday-Saturday)</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">⏰ Time</div>
+                            <div class="detail-value">11:00 AM onwards</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">📍 Venue</div>
+                            <div class="detail-value">Setia SPICE Convention Centre, Bayan Lepas, Penang</div>
+                        </div>
+                    </div>
+
+                    <div class="event-details">
+                        <div class="detail-item">
+                            <div class="detail-label">🏢 Organizer</div>
+                            <div class="detail-value">Star Media Group / myStarjob.com</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">💰 Fee Status</div>
+                            <div class="detail-value"><span class="fee-free">FREE ADMISSION</span></div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">📋 Category</div>
+                            <div class="detail-value">Career Fair & Job Matching</div>
+                        </div>
+                    </div>
+
+                    <div class="event-description">
+                        Malaysia's premier career and talent discovery fair. Features job matching sessions with employers, career-focused talks, resume clinics, personal advancement sessions, and lucky draw prizes (tablets, watches, e-wallet vouchers, coffee machines). Ideal for job seekers and newly hired employees.
+                    </div>
+
+                    <div class="registration-links">
+                        <strong>Registration & Details:</strong>
+                        <div class="reg-link">
+                            <a href="https://events.thestar.com.my/" class="btn" target="_blank">📝 The Star Events Portal</a>
+                        </div>
+                        <div class="reg-link">
+                            <a href="https://www.eventbrite.com/d/malaysia--pulau-pinang--85675127/events/" class="btn btn-secondary" target="_blank">🎫 Eventbrite Penang</a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- WEEK 2: June 11-17 -->
+            <div class="week-section">
+                <div class="week-header">Week 2: June 11-17, 2026</div>
+
+                <div class="no-events">
+                    <p>📌 No verified events with public registration links found for this week.</p>
+                    <p style="margin-top: 10px; font-size: 0.9em;">Check back next Monday for updated event listings.</p>
+                </div>
+            </div>
+
+            <!-- WEEK 3: June 18-24 -->
+            <div class="week-section">
+                <div class="week-header">Week 3: June 18-24, 2026</div>
+
+                <div class="no-events">
+                    <p>📌 No verified events with public registration links found for this week.</p>
+                    <p style="margin-top: 10px; font-size: 0.9em;">Check back next Monday for updated event listings.</p>
+                </div>
+            </div>
+
+            <!-- WEEK 4: June 25 - July 1 -->
+            <div class="week-section">
+                <div class="week-header">Week 4: June 25 - July 1, 2026</div>
+
+                <!-- Event 1: Penang Yosakoi Parade -->
+                <div class="event-card ngo">
+                    <div class="event-title">
+                        Penang Yosakoi Parade 2026 / Festival Inspirasi Jepun
+                        <span class="ngo-badge">[NGO PARTNER]</span>
+                        <span class="category-badge">Arts & Culture</span>
+                    </div>
+
+                    <div class="event-details">
+                        <div class="detail-item">
+                            <div class="detail-label">📅 Date</div>
+                            <div class="detail-value">June 27-28, 2026 (Friday-Saturday)</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">⏰ Time</div>
+                            <div class="detail-value">Full Day Festival (varies by activity)</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">📍 Venue</div>
+                            <div class="detail-value">Esplanade, George Town, Penang</div>
+                        </div>
+                    </div>
+
+                    <div class="event-details">
+                        <div class="detail-item">
+                            <div class="detail-label">🏢 Organizer</div>
+                            <div class="detail-value">Penang Yosakoi Parade Committee</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">🤝 NGO Partner</div>
+                            <div class="detail-value">Children's Protection Society (CPS) - Charity Bazaar</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">💰 Fee Status</div>
+                            <div class="detail-value"><span class="fee-free">FREE ADMISSION</span></div>
+                        </div>
+                    </div>
+
+                    <div class="event-description">
+                        Expanded into a full two-day cultural festival featuring: Yosakoi traditional dance performances, cosplay activities, live music performances, environmental/community action initiatives, and charity food bazaar. The CPS Light Street Charity Food Bazaar features food stalls with proceeds going directly to Children's Protection Society. This is a 5-in-1 celebration of Japanese and local culture.
+                    </div>
+
+                    <div class="registration-links">
+                        <strong>Registration & Details:</strong>
+                        <div class="reg-link">
+                            <a href="https://www.penangyosakoiparade.com/" class="btn" target="_blank">🌐 Official Website</a>
+                        </div>
+                        <div class="reg-link">
+                            <a href="https://www.facebook.com/PenangYosakoiParade/" class="btn btn-secondary" target="_blank">📱 Facebook Page</a>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Event 2: Argentine Tango Coaching Workshop -->
+                <div class="event-card">
+                    <div class="event-title">
+                        Argentine Tango Coaching Workshop
+                        <span class="category-badge">Arts & Culture</span>
+                    </div>
+
+                    <div class="event-details">
+                        <div class="detail-item">
+                            <div class="detail-label">📅 Date</div>
+                            <div class="detail-value">June 27-28, 2026 (Friday-Saturday)</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">⏰ Time</div>
+                            <div class="detail-value">Workshop schedule TBA by organizers</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">📍 Venue</div>
+                            <div class="detail-value">Fame Studio, Penang (Taman Desa)</div>
+                        </div>
+                    </div>
+
+                    <div class="event-details">
+                        <div class="detail-item">
+                            <div class="detail-label">🏢 Instructors</div>
+                            <div class="detail-value">Maicol Mira & Natalia Galain</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">💰 Fee</div>
+                            <div class="detail-value"><span class="fee-paid">RM 120 (single) | RM 220 (2 workshops) | RM 270 (full weekend)</span></div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">👥 Capacity</div>
+                            <div class="detail-value">Limited spots for focused coaching</div>
+                        </div>
+                    </div>
+
+                    <div class="event-description">
+                        Intensive Argentine Tango coaching workshop led by professional dancers Maicol Mira and Natalia Galain. Suitable for intermediate to advanced dancers. Limited spots available to maintain quality instruction and personalized attention. Includes technique refinement and partner connection work.
+                    </div>
+
+                    <div class="registration-links">
+                        <strong>Registration & Contact:</strong>
+                        <div class="reg-link">
+                            <a href="https://tangomalaysia.wordpress.com/" class="btn" target="_blank">📝 Tango Malaysia Blog</a>
+                        </div>
+                        <div class="reg-link">
+                            <span style="display: block; padding: 10px 16px; background: #6c757d; color: white; border-radius: 6px; margin: 8px 0; width: fit-content;">
+                                💬 WhatsApp: +6012-217 7183 (Jeannie)
+                            </span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Event 3: A Milonga in Buenos Aires -->
+                <div class="event-card">
+                    <div class="event-title">
+                        A Milonga in Buenos Aires: Golden Age of Tango
+                        <span class="category-badge">Arts & Culture</span>
+                    </div>
+
+                    <div class="event-details">
+                        <div class="detail-item">
+                            <div class="detail-label">📅 Date</div>
+                            <div class="detail-value">June 27, 2026 (Friday)</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">⏰ Time</div>
+                            <div class="detail-value">6:30 PM - 11:30 PM</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">📍 Venue</div>
+                            <div class="detail-value">Marriott Hotel, 55 Gurney Drive, George Town, Penang</div>
+                        </div>
+                    </div>
+
+                    <div class="event-details">
+                        <div class="detail-item">
+                            <div class="detail-label">🏢 Organizer</div>
+                            <div class="detail-value">Penang Argentine Tango Community</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">💰 Fee Status</div>
+                            <div class="detail-value"><span class="fee-paid">PAID EVENT</span> (exact fee TBA)</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">📅 Registration Deadline</div>
+                            <div class="detail-value"><strong>June 14, 2026</strong> (CLOSING SOON)</div>
+                        </div>
+                    </div>
+
+                    <div class="event-description">
+                        Celebrate Penang Argentine Tango's 4th Anniversary with this special milonga event themed "Golden Age of Tango." Evening of tango music, dancing, and Argentine culture at the elegant Marriott Hotel. Perfect for tango enthusiasts and dancers of intermediate+ levels. Closing rapidly - register by June 14!
+                    </div>
+
+                    <div class="registration-links">
+                        <strong>Registration & Details:</strong>
+                        <div class="reg-link">
+                            <a href="https://tangomalaysia.wordpress.com/" class="btn" target="_blank">📝 Tango Malaysia Registration</a>
+                        </div>
+                        <div style="margin-top: 10px; padding: 10px; background: #fff3cd; border-radius: 4px; color: #856404;">
+                            <strong>⚠️ Registration Deadline:</strong> June 14, 2026 (10 days from report date)
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- WEEK 5: July 2-8 -->
+            <div class="week-section">
+                <div class="week-header">Week 5: July 2-8, 2026</div>
+
+                <div class="no-events">
+                    <p>📌 No verified events with public registration links found for this week.</p>
+                    <p style="margin-top: 10px; font-size: 0.9em;">Check back next Monday for updated event listings.</p>
+                </div>
+            </div>
+
+            <!-- Upcoming Events Notice -->
+            <div class="week-section">
+                <div class="week-header">📢 Events Beyond This 5-Week Period</div>
+
+                <div style="background: #e7f3ff; border-left: 4px solid #2196F3; padding: 20px; border-radius: 8px;">
+                    <p><strong>The following events are scheduled AFTER July 8, 2026 and will be included in the next report cycle:</strong></p>
+
+                    <ul style="margin-top: 15px; margin-left: 20px; color: #555;">
+                        <li>
+                            <strong>Penang Hill Festival 2026</strong> (July 17-19, 2026) - 34 programmes at multiple locations including guided nature walks, workshops, exhibitions, and live performances. Registration via penanghill.gov.my
+                        </li>
+                        <li>
+                            <strong>Penang Bon Odori Festival 2026</strong> (July 18, 2026) - Traditional Japanese Bon Odori dance festival at Esplanade with Miss Penang Bon Odori finale. Registration via Malaysian Japanese Society
+                        </li>
+                        <li>
+                            <strong>Foodicious Food & Beverage Expo</strong> (July 31 - August 2, 2026) - At SPICE Arena, Penang. Details at foodicious.com.my
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Ongoing Digital Programs -->
+            <div class="week-section">
+                <div class="week-header">🎓 Ongoing Digital Learning Programs</div>
+
+                <p style="color: #666; margin-bottom: 20px; font-style: italic;">These organizations offer regular workshops and classes throughout the year. Check their Facebook pages for latest schedules and announcements.</p>
+
+                <!-- DahDigital Program -->
+                <div class="event-card ngo">
+                    <div class="event-title">
+                        DahDigital - Digital Literacy Classes
+                        <span class="ngo-badge">[NGO PARTNER]</span>
+                        <span class="category-badge">Community</span>
+                    </div>
+
+                    <div class="event-details">
+                        <div class="detail-item">
+                            <div class="detail-label">📍 Locations</div>
+                            <div class="detail-value">Multiple venues across Penang (State Legislative Assemblies, Community Centers)</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">📋 Program Type</div>
+                            <div class="detail-value">Free Digital Literacy Classes</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">💰 Fee Status</div>
+                            <div class="detail-value"><span class="fee-free">FREE</span></div>
+                        </div>
+                    </div>
+
+                    <div class="event-description">
+                        DahDigital is a government-supported digital literacy initiative offering free classes on mobile technologies, internet safety, e-wallets, online services, and digital skills. Since 2020, the program has conducted 190+ classes reaching 45,000+ participants. Classes cover essential digital skills for all ages, with special focus on seniors and community members.
+                    </div>
+
+                    <div class="registration-links">
+                        <strong>Latest Information & Registration:</strong>
+                        <div class="reg-link">
+                            <a href="https://www.facebook.com/DahDigitalPenang/" class="btn" target="_blank">📱 DahDigital Facebook Page</a>
+                        </div>
+                        <div class="reg-link">
+                            <a href="https://digitalpenang.my/" class="btn btn-secondary" target="_blank">🌐 Digital Penang Website</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Digital Clinic Workshops -->
+                <div class="event-card ngo">
+                    <div class="event-title">
+                        Digital Clinic Workshops
+                        <span class="ngo-badge">[GOVERNMENT]</span>
+                        <span class="category-badge">Community</span>
+                    </div>
+
+                    <div class="event-details">
+                        <div class="detail-item">
+                            <div class="detail-label">📅 Schedule</div>
+                            <div class="detail-value">2nd & 4th Thursday of each month</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">📍 Venue</div>
+                            <div class="detail-value">Digital Penang Event Space, George Town</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">💰 Fee Status</div>
+                            <div class="detail-value"><span class="fee-free">FREE</span></div>
+                        </div>
+                    </div>
+
+                    <div class="event-description">
+                        Regular monthly Digital Clinic workshops designed to empower seniors and adults with digital confidence. Topics include internet basics, mobile apps, e-wallets, social media safety, online services, and digital skills for daily life. One-on-one guidance available from trained Digital Coaches.
+                    </div>
+
+                    <div class="registration-links">
+                        <strong>Latest Information & Schedule:</strong>
+                        <div class="reg-link">
+                            <a href="https://www.facebook.com/DigitalPenangMY/" class="btn" target="_blank">📱 Digital Penang Facebook</a>
+                        </div>
+                        <div class="reg-link">
+                            <a href="https://digitalpenang.my/free-digital-clinic-workshops-for-penangites/" class="btn btn-secondary" target="_blank">📖 Digital Clinic Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="background: #f0f8f5; border-left: 4px solid #28a745; padding: 15px; margin-top: 15px; border-radius: 4px; color: #555;">
+                    <strong>💡 Tip:</strong> These programs post their latest class schedules and announcements on Facebook. Follow their pages to stay updated on upcoming sessions and special workshops in your area.
+                </div>
+            </div>
+
+            <!-- Event Summary Statistics -->
+            <div class="week-section">
+                <div class="week-header">📊 Report Summary</div>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 15px;">
+                    <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; text-align: center;">
+                        <div style="font-size: 2em; font-weight: bold; color: #667eea;">7</div>
+                        <div style="color: #666; margin-top: 5px;">Total Programs & Events</div>
+                    </div>
+
+                    <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; text-align: center;">
+                        <div style="font-size: 2em; font-weight: bold; color: #28a745;">2</div>
+                        <div style="color: #666; margin-top: 5px;">NGO/Government Programs</div>
+                    </div>
+
+                    <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; text-align: center;">
+                        <div style="font-size: 2em; font-weight: bold; color: #667eea;">5</div>
+                        <div style="color: #666; margin-top: 5px;">Free Events</div>
+                    </div>
+
+                    <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; text-align: center;">
+                        <div style="font-size: 2em; font-weight: bold; color: #dc3545;">2</div>
+                        <div style="color: #666; margin-top: 5px;">Paid Events</div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 20px; padding: 15px; background: #f0f8f5; border-radius: 8px; border-left: 4px solid #28a745;">
+                    <strong>Category Breakdown:</strong>
+                    <ul style="margin-left: 20px; margin-top: 10px; color: #555;">
+                        <li>Business & Networking: 1 event (myStarjob Fair)</li>
+                        <li>Arts & Culture: 3 events (Yosakoi Parade, Tango Workshop, Milonga)</li>
+                        <li>Food & Market: 1 event (TLM Food Expo)</li>
+                        <li>Community & Learning: 2 ongoing programs (DahDigital, Digital Clinic)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>📌 <strong>Data Sources:</strong> Official tourism websites, NGO/event organizer websites, Eventbrite, Ticket2u, CloudJoi, Buletin Mutiara, The Star, local news media, and official social media pages.</p>
+            <p style="margin-top: 10px; color: #999; font-size: 0.85em;">June 4, 2026</p>
+        </div>
+    </div>
+</body>
+</html>
